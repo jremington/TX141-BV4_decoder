@@ -1,10 +1,8 @@
 //
-// This demo program displays integer data on a LaCrosse 9611
+// This demo program displays integer data on a LaCrosse WS-9611-IT
 // Weather station, emulating the LaCrosse TX6U remote temperature
 // transmitter. A 434 MHz transmitter module is required, with
 // the data line connected to A3
-//
-// weather station: ws-9611-IT, 433 MHz version
 //
 // reverse engineering of message encoding for LaCrosse sensors TX3 and TX29:
 // http://www.f6fbb.org/domo/sensors/tx3_th.php
@@ -31,10 +29,6 @@ unsigned long msg_gap = 32; //gap between packets
 int led = LED_BUILTIN;
 int tx = A3;  //data out to 434 MHz transmitter
 char buf[11]; //message to be built
-// example
-
-//  char valid[] = {0, 10, 0, 6, 7, 7, 1, 2, 7, 1, 9}; //this message (21.2 C) works with the current timing
-//  memcpy(buf, valid, 11);
 
 void setup() {
   Serial.begin(115200);
