@@ -14,7 +14,8 @@
 // humidity readings are not biased, BCD digits 000? to 999 in percent*10
 
 // update 12/6/2026, remeasured timing from a genuine TXU6 temp sensor
-// "1" = 650 us HIGH, 1000 us LOW, "0" = 1450 us HIGH, 1000 us (low), with active low receiver.
+// "1" = 650 us HIGH, 1000 us LOW, "0" = 1450 us HIGH, 1000 us (low).
+// (ignoring receiver turnoff lag of about 100 us)
 // on startup, channels 1 to 3 assigned based on sensor ID.
 // still not clear how often sensor updates are accepted, but TX6U temp sensor sends every 11 seconds.
 // Display occasionally shows "listening" icon in the outdoor display window.
