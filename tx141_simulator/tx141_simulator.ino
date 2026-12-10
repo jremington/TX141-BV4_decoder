@@ -18,7 +18,7 @@
 */
 
 const uint8_t TX_PIN = 2;
-const bool INVERT_TX = true;   // if true, carrier on during LOW pulse segment
+const bool INVERT_TX = true;   // adjust for active LOW or HIGH receiver
 
 // ---- Simulated sensor settings --------------------------------------------
 const uint8_t SENSOR_ID    = 0x0F;   // real sensors pick a new random ID at battery insertion
