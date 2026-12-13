@@ -1,7 +1,7 @@
 /*
-  LaCrosse TX141-BV4 sensor simulator. Tested and working with LaCrosse WS-9160Uv3
+  LaCrosse TX141-BV4 sensor simulator. Tested and working with LaCrosse WS-9160Uv3 display unit
   
-  Arduino Uno + 433.92 MHz OOK transmitter module, DATA input -> D2 (HIGH = carrier on)
+  Arduino Uno + 433.92 MHz OOK transmitter module, DATA -> A3 (HIGH = carrier on)
   S. J. Remington 10/31/2026
   
   Sends the TX141-BV4 packet format decoded from a real sensor (see tx141_decoder.ino):
@@ -18,7 +18,7 @@
   not seen the layout of a temperature + humidity variant, so none is simulated here.
 */
 
-const uint8_t TX_PIN = 2;
+const uint8_t TX_PIN = A3;
 const bool INVERT_TX = false;   // adjust for active LOW or HIGH receiver
 
 // ---- Simulated sensor settings --------------------------------------------
