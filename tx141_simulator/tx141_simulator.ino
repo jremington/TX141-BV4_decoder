@@ -1,5 +1,6 @@
 /*
-  LaCrosse TX141-BV4 sensor simulator
+  LaCrosse TX141-BV4 sensor simulator. Tested and working with LaCrosse WS-9160Uv3
+  
   Arduino Uno + 433.92 MHz OOK transmitter module, DATA input -> D2 (HIGH = carrier on)
   S. J. Remington 10/31/2026
   
@@ -18,20 +19,17 @@
 */
 
 const uint8_t TX_PIN = 2;
-const bool INVERT_TX = true;   // adjust for active LOW or HIGH receiver
+const bool INVERT_TX = false;   // adjust for active LOW or HIGH receiver
 
 // ---- Simulated sensor settings --------------------------------------------
 const uint8_t SENSOR_ID    = 0x0F;   // real sensors pick a new random ID at battery insertion
-const uint8_t CHANNEL_BITS = 0x01;   // flags bits 1:0. Channel 1 = 0x01 (observed); 0x02 for
-// channel 2 is an assumption, not yet seen on a real unit
+const uint8_t CHANNEL_BITS = 0x01;   // flags bits 1:0. Channel 1 = 0x01 (observed); 0x02 for ch 2
 const bool    BATTERY_OK   = true;   // flags bit 0x8 (set on every real packet seen so far)
 const bool    FORCED_TX    = false;  // flags bit 0x4 (set on button-forced transmissions)
 
-const uint8_t  REPEATS     = 2;      // identical packets in one burst per reading (real sensor: 4)
+const uint8_t  REPEATS     = 4;      // identical packets in one burst per reading (real sensor: 4)
 const uint32_t INTERBURST_GAP_MS = 20;    
-const uint32_t INTERVAL_MS = 5000UL;// pause between readings (real sensor: ~30 s)
-
-const uint16_t SYNC_PULSEWIDTH_OFFSET = 100; //for receiver calibration, change relative widths of H/L sync pulse
+const uint32_t INTERVAL_MS = 30000UL;// pause between readings (real sensor: ~30 s)
 
 // Test temperatures in tenths of a degree C, chosen to cross the values that exposed
 // carry behaviour in the checksum: sub-zero, 0, ~9.2, ~26.8, ~28.4
@@ -80,12 +78,12 @@ void sendBit(bool one) {
 }
 
 void sendPacket(const uint8_t p[4]) {
-  // +/- 100 allows to distinguish SYNC 1/0 for receiver calibration, passes length test in decoder
-  for (uint8_t i = 0; i < SYNC_PULSES; i++) pulse(SYNC_US + SYNC_PULSEWIDTH_OFFSET, SYNC_US - SYNC_PULSEWIDTH_OFFSET); 
+  //
+  for (uint8_t i = 0; i < SYNC_PULSES; i++) pulse(SYNC_US, SYNC_US); 
   for (uint8_t i = 0; i < 32; i++) sendBit(p[i >> 3] & (0x80 >> (i & 7)));
   pulse(T_US, 2*T_US);  // trailing "0" bit
   delay(INTERBURST_GAP_MS);
-  for (uint8_t i = 0; i < SYNC_PULSES; i++) pulse(SYNC_US + 100, SYNC_US - 100); 
+  for (uint8_t i = 0; i < SYNC_PULSES; i++) pulse(SYNC_US, SYNC_US); 
   for (uint8_t i = 0; i < 32; i++) sendBit(p[i >> 3] & (0x80 >> (i & 7)));
   pulse(T_US, 2*T_US);  // trailing "0" bit
   
